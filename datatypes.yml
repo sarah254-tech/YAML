@@ -1,0 +1,137 @@
+# -------------------------------
+# YAML DATA TYPES EXAMPLES
+# -------------------------------
+
+# 1️⃣ Scalars - basic single values
+name: Sarah                  # string
+age: 30                      # integer
+height: 5.7                  # float (decimal number)
+is_active: true              # boolean (true/false)
+is_verified: false           # boolean (true/false)
+country: "Ghana"             # quoted string (optional but safer if special chars are used)
+nickname: 'Sara'             # single-quoted string
+null_value: null             # null value (can also be ~ or empty)
+
+# -------------------------------
+# 2️⃣ Lists (Arrays)
+# -------------------------------
+fruits:                      # A simple list of strings
+  - apple
+  - banana
+  - mango
+
+numbers:                     # A list of numbers
+  - 1
+  - 2
+  - 3
+
+# Inline list format (one line)
+colors: [red, blue, green]   # same as above but compact
+
+# -------------------------------
+# 3️⃣ Dictionaries / Mappings (Objects)
+# -------------------------------
+person:
+  name: John Doe             # key-value pair
+  age: 28
+  job: Developer
+
+# Inline mapping format (one line)
+address: {city: Accra, country: Ghana, postal_code: 00233}
+
+# -------------------------------
+# 4️⃣ Nested Data Structures
+# -------------------------------
+users:                       # A list of dictionaries
+  - name: Mary
+    role: admin
+    skills:                  # Nested list inside dictionary
+      - leadership
+      - communication
+  - name: Peter
+    role: editor
+    skills:
+      - writing
+      - proofreading
+
+company:                     # A dictionary with nested dictionary
+  name: Tech Innovators Ltd
+  departments:
+    engineering:
+      head: Alice
+      team_size: 10
+    marketing:
+      head: Bob
+      team_size: 8
+
+# -------------------------------
+# 5️⃣ Multi-line Strings
+# -------------------------------
+
+# The pipe '|' preserves line breaks exactly
+description: |
+  This is a multi-line string.
+  It preserves all line breaks.
+  Ideal for long text blocks like file contents.
+
+# The '>' folds lines into a single paragraph (newlines become spaces)
+summary: >
+  This text will be folded into
+  one continuous line even though
+  it spans multiple lines in YAML.
+
+# -------------------------------
+# 6️⃣ Null Values
+# -------------------------------
+middle_name: null            # explicit null
+last_name: ~                 # tilde also represents null
+nickname2:                   # implicit null (empty value)
+
+# -------------------------------
+# 7️⃣ Anchors (&) and Aliases (*)
+# -------------------------------
+defaults: &defaults           # define an anchor (reference point)
+  retries: 3
+  timeout: 60
+  logging: true
+
+api_config:                   # reuse the anchor data with alias (*)
+  <<: *defaults               # merge defaults into this block
+  timeout: 90                 # override a specific value
+
+# -------------------------------
+# 8️⃣ Boolean-like values (YAML recognizes several forms)
+# -------------------------------
+status_values:
+  - true
+  - false
+  - yes                      # equivalent to true
+  - no                       # equivalent to false
+  - on                       # true
+  - off                      # false
+
+# -------------------------------
+# 9️⃣ Complex Example Combining All
+# -------------------------------
+project:
+  name: SmartApp
+  version: 1.2.0
+  contributors:
+    - name: Alice
+      active: true
+      skills: [Python, DevOps]
+    - name: Bob
+      active: false
+      skills:
+        - Java
+        - Testing
+  metadata:
+    description: >
+      SmartApp is a modern YAML-based configuration
+      project used for demonstrating data types.
+    tags: [yaml, devops, automation]
+    last_updated: 2025-11-10
+  settings: *defaults          # reuse previously defined anchor
+
+...
+# End of YAML Document

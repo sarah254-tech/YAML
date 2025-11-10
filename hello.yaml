@@ -1,0 +1,16 @@
+"apple": "I am a red fruit" # key-value pair represenattion
+1: "Sarah is the number 1 DevOps"
+---
+# lists
+- apple
+- mango
+- banana
+- Apple # not same as apple
+---
+# block style
+cities:
+- Nairobi
+- Lagos
+- Accra
+- Uganda
+...
